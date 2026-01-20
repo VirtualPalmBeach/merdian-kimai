@@ -17,6 +17,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - [Service Management](#service-management)
 - [Key Files](#key-files)
 - [Upgrade Procedure](#upgrade-procedure)
+- [Backups](#backups)
 - [Monitoring](#monitoring)
 
 ## Commands
@@ -293,6 +294,32 @@ curl -s https://kimai.selah.pro/api/ping
    bin/console kimai:version
    bin/console lint:container
    ```
+
+## Backups
+
+**Schedule:** Daily at 02:30 via systemd timer
+**Location:** `/mnt/nas/minio/meridian-backups/mariadb/`
+**Retention:** 7 days
+
+### Manual Backup
+
+```bash
+/home/design/Desktop/backUp-scripts/backup-mariadb.sh
+```
+
+### Verify Backups
+
+```bash
+ls -lh /mnt/nas/minio/meridian-backups/mariadb/ | tail -5
+```
+
+### Restore
+
+```bash
+gunzip -c /mnt/nas/minio/meridian-backups/mariadb/kimai_db_YYYYMMDD_HHMMSS.sql.gz | mysql -u kimai_admin -p kimai_db
+```
+
+**Full documentation:** [Database Backup Configuration](/home/design/Documents/Infra/app-servers/chapel-PROD/Canon/Backups/Database%20Backup%20Configuration.md)
 
 ## Monitoring
 
